@@ -134,18 +134,21 @@ Local ports and the local addresses of the remotes are set in each `rsbuild.conf
 ```sh
 pnpm typecheck
 pnpm test
-pnpm exec playwright install chromium   # once per machine
 pnpm test:e2e
 ```
+
+The browser tests need Playwright's Chromium, installed once per machine with `pnpm exec playwright install chromium`.
 
 - **Unit tests** (Vitest) cover the pricing and draft rules, money parsing and formatting, the state adapter and the architecture rules: no application imports another, every entry is asynchronous, and the Zephyr mapping matches the applications.
 - **Browser tests** (Playwright) run on desktop and mobile viewports against the production builds. They cover the order and product flows, on-demand loading, the single shared React, failure isolation and recovery, each remote on its own, and a new Orders build picked up by a shell that was not rebuilt.
 
-`pnpm test:e2e` builds and serves the applications by itself, so ports 3000 to 3002 must be free. If `pnpm preview` is already running, the tests use it.
+`pnpm test:e2e` builds and serves the applications by itself, so ports 3000 to 3002 must be free. If `pnpm preview` is already running, the tests use it. Restart it after a deploying build, which overwrites the files it serves.
 
 ## Deployment
 
 Each application is a Zephyr Cloud application. A build uploads its assets and gets its own URL. No server, bucket or CDN is configured in this repository.
+
+Zephyr takes the names from Git and from `package.json`: the organization is the owner in the `origin` address, the project is the repository, and each application is named after its package. An organization that already exists accepts deployments only from its members. To deploy to your own account, deploy from a fork or point `origin` at a repository you own.
 
 | Where | What it does |
 | --- | --- |
@@ -157,35 +160,44 @@ Each application is a Zephyr Cloud application. A build uploads its assets and g
 
 ### First deployment
 
-The first time, deploy the applications one at a time. Zephyr creates the organization and the project during the first deployment, named after the owner and the repository in the `origin` address, and it refuses the applications that follow in the same run. On a new organization, `pnpm build` deploys Orders and fails Products and the shell with `ZE10019: Could not create a Build ID`.
+The first deployment creates the project and its three applications in Zephyr Cloud, and the organization if it does not exist yet. Zephyr can refuse the applications that come right after the first one. `pnpm build` runs the three builds back to back, so on a first deployment it deploys Orders and reports `ZE10019: Could not create a Build ID` for Products and the shell.
 
-1. Deploy Orders. The first build opens the browser to sign in to Zephyr Cloud. The credentials are stored in `~/.zephyr` and reused by later builds.
+For the first deployment, deploy one application at a time and confirm each one before starting the next:
+
+1. Deploy Orders. The build stops at a sign-in prompt: press Enter to open the browser and sign in to Zephyr Cloud. The credentials are stored in `~/.zephyr` and reused by later builds.
 
    ```sh
    pnpm build:orders
    ```
 
-2. When Orders has printed its URL, deploy Products and then the shell, each with its own command:
+2. Deploy Products.
 
    ```sh
    pnpm build:products
+   ```
+
+3. When both remotes are deployed, deploy the shell. A shell built while a remote has no deployment keeps the local address of that remote.
+
+   ```sh
    pnpm build:shell
    ```
 
-3. Open the URL printed by the shell build.
+4. Open the URL that the shell build prints after `Deployed to Zephyr's edge`.
 
-A refused deployment does not fail the build: it still ends with `ready`, but prints no URL. If a command is refused with `ZE10019`, wait a minute before running it again, because the plugin reuses a refused permission for 60 seconds.
+A deployment succeeded when the build prints `Deployed to Zephyr's edge` followed by the URL of the new version. By default, a refused deployment does not fail the build: the error is printed and the build still ends with `ready`. With `ZE_FAIL_BUILD=true` the build fails instead.
+
+If an application is refused with `ZE10019`, wait a few minutes and run its command again. An immediate retry cannot succeed, because the plugin reuses the refusal for 60 seconds.
 
 Once the three applications exist in Zephyr Cloud, `pnpm build` deploys them in a single run.
 
 ### Deploying one application
 
-```sh
-pnpm build:orders                       # Orders
-pnpm build:products                     # Products
-pnpm build:shell                        # shell; resolves the remotes again
-pnpm --filter mesa42-orders build:v2    # Orders with the queue grouped by stage
-```
+| Command | Deploys |
+| --- | --- |
+| `pnpm build:orders` | Orders |
+| `pnpm build:products` | Products |
+| `pnpm build:shell` | The shell, which resolves the remotes again |
+| `pnpm --filter mesa42-orders build:v2` | Orders with the queue grouped by stage |
 
 Deploying a remote does not build the shell or the other remote.
 
@@ -195,7 +207,7 @@ Every build is a new version of its application in Zephyr Cloud. Tags and enviro
 
 | Selector | Resolves to |
 | --- | --- |
-| `mesa42-orders@workspace:*` | The latest build made from the same branch and by the same user. This is the default in this repository. |
+| `mesa42-orders@workspace:*` | The latest build made from the same branch and by the same user. If there is none, Zephyr falls back to the default environment of the remote, or to its latest version. This is the default in this repository. |
 | `mesa42-orders@production` | The version that the `production` environment or tag points to. |
 | `mesa42-orders@<version>` | One specific version, as listed in the Zephyr dashboard. |
 
@@ -207,12 +219,14 @@ To promote and roll back a remote without building the shell again:
 
 ### Deploying from a pipeline
 
-A pipeline has no browser to sign in. Create a CI token in Zephyr Cloud under **Settings → Tokens → CI Tokens**, expose it to the job as `ZE_CI_TOKEN`, and set `ZE_FAIL_BUILD=true` so that a failed upload fails the job. Then run the same commands:
+A pipeline has no browser to sign in. Create a CI token in Zephyr Cloud under **Settings → Tokens → CI Tokens**, expose it to the job as `ZE_CI_TOKEN`, and set `ZE_FAIL_BUILD=true` so that a failed deployment fails the job. Then run the same commands:
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
 ```
+
+Make the [first deployment](#first-deployment) from a workstation: a CI token belongs to an organization that already exists, and the first deployment can take more than one attempt.
 
 The job must check out the repository with its `origin` and commit history. See the [CI tokens guide](https://docs.zephyr-cloud.io/features/ci-tokens) for the supported providers.
 
@@ -221,10 +235,10 @@ The job must check out the repository with its `origin` and commit history. See 
 | Symptom | Cause and fix |
 | --- | --- |
 | `Port 3001 (orders) is already in use` | Another process holds one of the ports 3000 to 3002. Stop it and run the command again. |
-| `Could not detect a git remote called 'origin'` | Zephyr needs the remote to name the application. Run `git remote add origin <url>`. |
-| `ZE10019: Could not create a Build ID` | Zephyr did not grant write access to that application. On a new organization, deploy the applications one at a time: see [First deployment](#first-deployment). Otherwise, check in the Zephyr dashboard that your account belongs to the organization named in the error. |
-| `Failed to resolve remote dependency` in the shell build | The remotes are not deployed yet for this branch and user. Run `pnpm build`, which deploys them first. |
-| The deployed shell requests `localhost:3001` | Zephyr did not replace the remote addresses. Check that the keys of `zephyr:dependencies` match the remote names in `apps/shell/rsbuild.config.ts`, then run `pnpm build:shell`. |
+| `Zephyr REQUIRES a proper git repository with remote origin` | The repository has no `origin` remote. On a workstation the build continues and deploys under other names: an organization named after your user name and a project named after the root package. In a pipeline the deployment stops with an error. Run `git remote add origin <url>` and deploy again. |
+| `ZE10019: Could not create a Build ID` | The `Reason` line of the error tells why: the sign-in, the access to the organization, or the availability of Zephyr. When the reason is `ZE10019` again, Zephyr answered without a Build ID. During a [first deployment](#first-deployment), wait a few minutes and run the command again. If it is still refused, check in the Zephyr dashboard that your account belongs to the organization, which is the last part of the application name in the error. |
+| `Failed to resolve remote dependencies` in the shell build | A remote has no deployment yet. Deploy it with its own command, confirm that it printed `Deployed to Zephyr's edge`, then run `pnpm build:shell`. |
+| The deployed shell requests `localhost:3001` or `localhost:3002` | Zephyr did not replace the address of that remote. Either the remote had no deployment when the shell was built, or the keys of `zephyr:dependencies` do not match the remote names in `apps/shell/rsbuild.config.ts`. Fix the cause, then run `pnpm build:shell`. |
 | The build deploys to the wrong Zephyr account | Delete `~/.zephyr` and build again to sign in. |
 | `Executable doesn't exist` in `pnpm test:e2e` | Playwright's browser is missing. Run `pnpm exec playwright install chromium`. |
 | A deployment needs more detail | Run it with `DEBUG=zephyr:*`, for example `DEBUG=zephyr:* pnpm build:shell`. |
