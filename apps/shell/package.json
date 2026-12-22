@@ -1,0 +1,33 @@
+{
+  "name": "mesa42-shell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Host of the Mesa 42 demo: composes the screen and loads Orders and Products at runtime",
+  "type": "module",
+  "scripts": {
+    "dev": "ZE_DISABLED=true rsbuild dev",
+    "build": "rsbuild build",
+    "preview": "rsbuild preview",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json"
+  },
+  "dependencies": {
+    "@mesa42/shared": "workspace:*",
+    "@module-federation/enhanced": "2.9.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@module-federation/rsbuild-plugin": "2.9.7",
+    "@rsbuild/core": "2.3.10",
+    "@rsbuild/plugin-react": "2.1.1",
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2",
+    "zephyr-rsbuild-plugin": "1.11.1"
+  },
+  "zephyr:dependencies": {
+    "mesa42_orders": "mesa42-orders@workspace:*",
+    "mesa42_products": "mesa42-products@workspace:*"
+  }
+}

@@ -1,0 +1,56 @@
+/* The module responds to the width the host gives it, not to the window width. */
+.module {
+  container-type: inline-size;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--m42-space-1) var(--m42-space-3);
+  margin-bottom: var(--m42-space-4);
+}
+
+.title {
+  font-size: var(--m42-text-xl);
+  letter-spacing: -0.01em;
+}
+
+.variant {
+  color: var(--m42-ink-soft);
+  font-size: var(--m42-text-sm);
+}
+
+.variant strong {
+  color: var(--m42-ink);
+  font-weight: 650;
+}
+
+.body {
+  display: grid;
+  align-items: start;
+  gap: var(--m42-space-5);
+}
+
+.queueHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--m42-space-3);
+  margin-bottom: var(--m42-space-2);
+}
+
+.queueTitle {
+  font-size: var(--m42-text-lg);
+}
+
+.count {
+  color: var(--m42-ink-soft);
+  font-size: var(--m42-text-sm);
+}
+
+@container (min-width: 47rem) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) minmax(18.5rem, 21rem);
+  }
+}

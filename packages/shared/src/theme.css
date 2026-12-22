@@ -1,0 +1,354 @@
+/* Imported only by entries that mount a page; exposed modules rely on the theme the host loaded. */
+
+/* Font bundled in the build: the demo works without internet access. */
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+
+:root {
+  color-scheme: light;
+
+  --m42-paper: #eef2ec;
+  --m42-surface: #ffffff;
+  --m42-surface-alt: #f4f7f3;
+  --m42-ink: #15201a;
+  --m42-ink-soft: #46544c;
+  --m42-rule: #d5ddd6;
+  /* Control outlines: contrast of 3:1 or more against the surfaces. */
+  --m42-edge: #6b7a70;
+
+  --m42-action: #12492f;
+  --m42-action-strong: #0b3320;
+  --m42-action-wash: #e3efe7;
+  --m42-on-action: #ffffff;
+  --m42-focus: #1f5fd1;
+
+  --m42-new-bg: #e1ecfb;
+  --m42-new-ink: #153f77;
+  --m42-preparing-bg: #fdecc8;
+  --m42-preparing-ink: #6f4300;
+  --m42-ready-bg: #d7f0df;
+  --m42-ready-ink: #0e4429;
+  --m42-delivered-bg: #e6eae6;
+  --m42-delivered-ink: #3f4b44;
+  --m42-danger-bg: #fbe4e1;
+  --m42-danger-ink: #8c1f17;
+
+  --m42-key-shell: #4b5560;
+  --m42-key-orders: #5b3cc4;
+  --m42-key-products: #a8235f;
+
+  --m42-font:
+    'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+  --m42-text-xs: 0.8125rem;
+  --m42-text-sm: 0.9375rem;
+  --m42-text-md: 1.0625rem;
+  --m42-text-lg: 1.3125rem;
+  --m42-text-xl: 1.625rem;
+  --m42-text-2xl: 2.125rem;
+
+  --m42-space-1: 0.25rem;
+  --m42-space-2: 0.5rem;
+  --m42-space-3: 0.75rem;
+  --m42-space-4: 1rem;
+  --m42-space-5: 1.5rem;
+  --m42-space-6: 2rem;
+  --m42-radius-control: 8px;
+  --m42-radius-ticket: 6px;
+  --m42-radius-panel: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--m42-paper);
+  color: var(--m42-ink);
+  font-family: var(--m42-font);
+  font-size: var(--m42-text-md);
+  font-weight: 400;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  font-variant-numeric: inherit;
+}
+
+code {
+  font-family: inherit;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--m42-focus);
+  outline-offset: 2px;
+}
+
+.m42-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.m42-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--m42-action);
+  border-radius: var(--m42-radius-control);
+  background: var(--m42-surface);
+  color: var(--m42-action);
+  font-size: var(--m42-text-sm);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.m42-button:hover {
+  background: var(--m42-action-wash);
+}
+
+/* :where() keeps variants at single-class specificity so a module's later CSS can adjust them. */
+.m42-button:where([data-variant='primary'], [aria-pressed='true']) {
+  background: var(--m42-action);
+  color: var(--m42-on-action);
+}
+
+.m42-button:where([data-variant='primary'], [aria-pressed='true']):hover {
+  border-color: var(--m42-action-strong);
+  background: var(--m42-action-strong);
+}
+
+.m42-button:where([data-variant='quiet']) {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.m42-button:where([data-variant='quiet']):hover {
+  background: var(--m42-action-wash);
+}
+
+.m42-button:where([data-size='small']) {
+  min-height: 2.125rem;
+  padding: 0.25rem 0.7rem;
+}
+
+.m42-button:disabled {
+  border-color: #a7b2ab;
+  background: #e8ece8;
+  color: #56635b;
+  cursor: not-allowed;
+}
+
+.m42-input {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid var(--m42-edge);
+  border-radius: var(--m42-radius-control);
+  background: var(--m42-surface);
+  color: var(--m42-ink);
+}
+
+.m42-input::placeholder {
+  color: var(--m42-ink-soft);
+  opacity: 1;
+}
+
+.m42-input:where([aria-invalid='true']) {
+  border-color: var(--m42-danger-ink);
+}
+
+/* Each state has its own marker shape, so reading it does not depend on color alone. */
+.m42-chip {
+  --chip-bg: var(--m42-delivered-bg);
+  --chip-ink: var(--m42-delivered-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.12rem 0.6rem 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font-size: var(--m42-text-xs);
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.m42-chip::before {
+  content: '';
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  border: 0.14em solid currentColor;
+  border-radius: 50%;
+}
+
+.m42-chip:where([data-tone='new']) {
+  --chip-bg: var(--m42-new-bg);
+  --chip-ink: var(--m42-new-ink);
+}
+
+.m42-chip:where([data-tone='preparing']) {
+  --chip-bg: var(--m42-preparing-bg);
+  --chip-ink: var(--m42-preparing-ink);
+}
+
+.m42-chip:where([data-tone='preparing'])::before {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+.m42-chip:where([data-tone='ready'], [data-tone='available'], [data-tone='loaded']) {
+  --chip-bg: var(--m42-ready-bg);
+  --chip-ink: var(--m42-ready-ink);
+}
+
+.m42-chip:where([data-tone='ready'], [data-tone='available'], [data-tone='loaded'])::before {
+  background: currentColor;
+}
+
+.m42-chip:where([data-tone='delivered'])::before {
+  width: 0.36em;
+  height: 0.66em;
+  margin: 0 0.16em 0.12em;
+  border-width: 0 0.15em 0.15em 0;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+.m42-chip:where([data-tone='paused']) {
+  --chip-bg: var(--m42-preparing-bg);
+  --chip-ink: var(--m42-preparing-ink);
+}
+
+.m42-chip:where([data-tone='paused'])::before {
+  width: 0.56em;
+  height: 0.66em;
+  border-width: 0 0.18em;
+  border-radius: 0;
+}
+
+.m42-chip:where([data-tone='loading']) {
+  --chip-bg: var(--m42-new-bg);
+  --chip-ink: var(--m42-new-ink);
+}
+
+.m42-chip:where([data-tone='loading'])::before {
+  border-right-color: transparent;
+  animation: m42-spin 800ms linear infinite;
+}
+
+.m42-chip:where([data-tone='failed']) {
+  --chip-bg: var(--m42-danger-bg);
+  --chip-ink: var(--m42-danger-ink);
+}
+
+.m42-chip:where([data-tone='failed'])::before {
+  width: 0.7em;
+  height: 0.7em;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(45deg, transparent 42%, currentColor 42% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, currentColor 42% 58%, transparent 58%);
+}
+
+@keyframes m42-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.m42-standalone {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: var(--m42-space-5) var(--m42-space-4) var(--m42-space-6);
+}
+
+.m42-standalone-header {
+  display: grid;
+  gap: var(--m42-space-1);
+  margin-bottom: var(--m42-space-5);
+  padding-bottom: var(--m42-space-4);
+  border-bottom: 1px solid var(--m42-rule);
+}
+
+.m42-standalone-header h1 {
+  font-size: var(--m42-text-lg);
+}
+
+.m42-standalone-header p {
+  max-width: 68ch;
+  color: var(--m42-ink-soft);
+  font-size: var(--m42-text-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

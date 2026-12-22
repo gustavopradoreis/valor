@@ -1,0 +1,124 @@
+.area {
+  position: relative;
+  min-width: 0;
+  border-radius: 4px;
+  /* Keeps the sticky header from covering the area when scrolling to it. */
+  scroll-margin-top: 7rem;
+}
+
+.area[data-area='orders'] {
+  --key: var(--m42-key-orders);
+}
+
+.area[data-area='products'] {
+  --key: var(--m42-key-products);
+}
+
+/* An outline takes no space: nothing moves when architecture mode is toggled. */
+.outlined {
+  outline: 2px solid var(--key);
+  outline-offset: 8px;
+}
+
+.tag {
+  position: absolute;
+  top: -9px;
+  left: var(--m42-space-3);
+  z-index: 1;
+  max-width: calc(100% - var(--m42-space-5));
+  padding: 0 0.4rem;
+  overflow: hidden;
+  background: var(--m42-paper);
+  color: var(--key);
+  font-size: var(--m42-text-xs);
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--m42-space-3);
+  min-height: 9rem;
+  padding: var(--m42-space-4);
+  border: 1.5px dashed var(--m42-edge);
+  border-radius: var(--m42-radius-panel);
+  color: var(--m42-ink-soft);
+}
+
+.spinner {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2.5px solid var(--m42-action);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: turn 800ms linear infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.failure {
+  display: grid;
+  gap: var(--m42-space-3);
+  padding: var(--m42-space-4);
+  border: 1.5px solid var(--m42-danger-ink);
+  border-radius: var(--m42-radius-panel);
+  background: var(--m42-danger-bg);
+}
+
+.failureTitle {
+  color: var(--m42-danger-ink);
+  font-size: var(--m42-text-lg);
+}
+
+.simulation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--m42-space-2);
+  font-size: var(--m42-text-sm);
+}
+
+.simulation :global(.m42-chip) {
+  --chip-bg: var(--m42-surface);
+}
+
+.scope {
+  font-size: var(--m42-text-sm);
+}
+
+.failureActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--m42-space-2) var(--m42-space-3);
+}
+
+.failureActions .scope {
+  flex: 1 1 14rem;
+}
+
+.detail {
+  font-size: var(--m42-text-sm);
+}
+
+.detail summary {
+  width: fit-content;
+  color: var(--m42-danger-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detail code {
+  display: block;
+  margin-top: var(--m42-space-2);
+  font-size: var(--m42-text-xs);
+  white-space: pre-wrap;
+}

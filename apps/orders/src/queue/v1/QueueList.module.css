@@ -1,0 +1,5 @@
+.list {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--m42-space-2);
+}

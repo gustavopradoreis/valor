@@ -1,0 +1,30 @@
+{
+  "name": "mesa42",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mesa 42: a Module Federation demo with a shell and two remotes, Orders and Products, deployed with Zephyr Cloud",
+  "type": "module",
+  "packageManager": "pnpm@10.12.3",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/start.mjs dev",
+    "demo": "node scripts/start.mjs demo",
+    "preview": "node scripts/start.mjs demo",
+    "build": "pnpm run build:orders && pnpm run build:products && pnpm run build:shell",
+    "build:orders": "pnpm --filter mesa42-orders run build",
+    "build:products": "pnpm --filter mesa42-products run build",
+    "build:shell": "pnpm --filter mesa42-shell run build",
+    "build:offline": "ZE_DISABLED=true pnpm run build",
+    "typecheck": "pnpm -r run typecheck && tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "20.19.43",
+    "typescript": "7.1.2",
+    "vitest": "4.1.12"
+  }
+}

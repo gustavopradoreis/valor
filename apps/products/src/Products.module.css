@@ -1,0 +1,148 @@
+.module {
+  container-type: inline-size;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--m42-space-1) var(--m42-space-3);
+  margin-bottom: var(--m42-space-4);
+}
+
+.title {
+  font-size: var(--m42-text-xl);
+  letter-spacing: -0.01em;
+}
+
+.summary {
+  color: var(--m42-ink-soft);
+  font-size: var(--m42-text-sm);
+}
+
+.list {
+  border: 1px solid var(--m42-rule);
+  border-radius: var(--m42-radius-panel);
+  background: var(--m42-surface);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--m42-space-2) var(--m42-space-3);
+  padding: var(--m42-space-3) var(--m42-space-4);
+}
+
+.row + .row {
+  border-top: 1px solid var(--m42-rule);
+}
+
+.row:first-child {
+  border-radius: var(--m42-radius-panel) var(--m42-radius-panel) 0 0;
+}
+
+.row:last-child {
+  border-radius: 0 0 var(--m42-radius-panel) var(--m42-radius-panel);
+}
+
+.rowPaused {
+  background: var(--m42-surface-alt);
+}
+
+.info {
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--m42-text-md);
+  font-weight: 700;
+}
+
+.description {
+  display: none;
+  color: var(--m42-ink-soft);
+  font-size: var(--m42-text-sm);
+}
+
+.availability {
+  justify-self: end;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: var(--m42-space-2);
+  min-width: 0;
+}
+
+.priceLabel {
+  font-size: var(--m42-text-sm);
+  font-weight: 650;
+}
+
+.priceField {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.125rem;
+  padding: 0 0.55rem;
+  border: 1.5px solid var(--m42-edge);
+  border-radius: var(--m42-radius-control);
+  background: var(--m42-surface);
+}
+
+.priceField:focus-within {
+  outline: 3px solid var(--m42-focus);
+  outline-offset: 2px;
+}
+
+.priceFieldInvalid {
+  border-color: var(--m42-danger-ink);
+  background: var(--m42-danger-bg);
+}
+
+.priceInput {
+  width: 5.5ch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  text-align: right;
+}
+
+/* Focus is shown by the outline around the whole field. */
+.priceInput:focus-visible {
+  outline: none;
+}
+
+.toggle {
+  justify-self: end;
+  min-width: 5.75rem;
+}
+
+.feedback {
+  grid-column: 1 / -1;
+  color: var(--m42-ready-ink);
+  font-size: var(--m42-text-sm);
+  font-weight: 600;
+}
+
+.feedbackError {
+  color: var(--m42-danger-ink);
+}
+
+@container (min-width: 42rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 7.5rem auto auto;
+  }
+
+  .description {
+    display: block;
+  }
+
+  .availability {
+    justify-self: start;
+  }
+}

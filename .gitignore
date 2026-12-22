@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.mf/
+@mf-types/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.log
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example

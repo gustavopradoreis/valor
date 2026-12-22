@@ -1,0 +1,120 @@
+.page {
+  min-height: 100vh;
+  padding: var(--m42-space-3);
+}
+
+.frame {
+  position: relative;
+  max-width: 100rem;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.frameOutlined {
+  outline: 2px dashed var(--m42-key-shell);
+  outline-offset: 5px;
+}
+
+.frameTag {
+  position: absolute;
+  top: -6px;
+  left: var(--m42-space-4);
+  z-index: 11;
+  padding: 0 0.4rem;
+  background: var(--m42-paper);
+  color: var(--m42-key-shell);
+  font-size: var(--m42-text-xs);
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--m42-space-2) var(--m42-space-4);
+  padding: var(--m42-space-3) var(--m42-space-2);
+  border-bottom: 1px solid var(--m42-rule);
+  background: var(--m42-paper);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--m42-space-3);
+  min-width: 0;
+}
+
+.plaque {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.5rem;
+  border-radius: 9px 9px 3px 3px;
+  background: var(--m42-action);
+  color: var(--m42-on-action);
+  font-size: var(--m42-text-lg);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.brandText {
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--m42-text-lg);
+  letter-spacing: -0.01em;
+}
+
+.demoNote {
+  color: var(--m42-ink-soft);
+  font-size: var(--m42-text-xs);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--m42-space-2);
+}
+
+.content {
+  display: grid;
+  gap: var(--m42-space-5);
+  padding: var(--m42-space-4) var(--m42-space-2) var(--m42-space-6);
+}
+
+.main {
+  display: grid;
+  align-items: start;
+  gap: var(--m42-space-6) var(--m42-space-5);
+}
+
+@media (min-width: 70rem) {
+  .mainWithProducts {
+    grid-template-columns: minmax(0, 1fr) minmax(21rem, 24rem);
+  }
+}
+
+@media (max-width: 34.99rem) {
+  .page {
+    padding: var(--m42-space-2);
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions :global(.m42-button) {
+    flex: 1 1 auto;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.5rem;
+    font-size: var(--m42-text-xs);
+  }
+}

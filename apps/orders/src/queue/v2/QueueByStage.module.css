@@ -1,0 +1,54 @@
+.board {
+  container-type: inline-size;
+}
+
+.stages {
+  display: grid;
+  gap: var(--m42-space-3);
+}
+
+.stage {
+  container-type: inline-size;
+  display: grid;
+  align-content: start;
+  gap: var(--m42-space-2);
+  padding: var(--m42-space-2);
+  border-radius: 10px;
+  background: #e2e8e1;
+}
+
+.stageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--m42-space-2);
+  padding: var(--m42-space-1) var(--m42-space-1) 0;
+}
+
+.count {
+  color: var(--m42-ink-soft);
+  font-size: var(--m42-text-sm);
+}
+
+.stageList {
+  display: grid;
+  gap: var(--m42-space-2);
+}
+
+.empty {
+  padding: var(--m42-space-2) var(--m42-space-1) var(--m42-space-3);
+  color: var(--m42-ink-soft);
+  font-size: var(--m42-text-sm);
+}
+
+@container (min-width: 27rem) {
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 50rem) {
+  .stages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

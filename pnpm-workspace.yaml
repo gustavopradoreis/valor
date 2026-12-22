@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Scripts use "VAR=value command": the shell emulator makes that work on Windows too.
+shellEmulator: true
