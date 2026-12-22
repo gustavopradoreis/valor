@@ -155,6 +155,29 @@ Each application is a Zephyr Cloud application. A build uploads its assets and g
 | `apps/shell/package.json` | `zephyr:dependencies` maps each remote name to its application, for example `mesa42_orders` to `mesa42-orders@workspace:*`. The keys must match the remote names. |
 | Root `package.json` | `pnpm build` builds the remotes first and the shell last, because the shell can only resolve remotes that are already deployed. |
 
+### First deployment
+
+The first time, deploy the applications one at a time. Zephyr creates the organization and the project during the first deployment, named after the owner and the repository in the `origin` address, and it refuses the applications that follow in the same run. On a new organization, `pnpm build` deploys Orders and fails Products and the shell with `ZE10019: Could not create a Build ID`.
+
+1. Deploy Orders. The first build opens the browser to sign in to Zephyr Cloud. The credentials are stored in `~/.zephyr` and reused by later builds.
+
+   ```sh
+   pnpm build:orders
+   ```
+
+2. When Orders has printed its URL, deploy Products and then the shell, each with its own command:
+
+   ```sh
+   pnpm build:products
+   pnpm build:shell
+   ```
+
+3. Open the URL printed by the shell build.
+
+A refused deployment does not fail the build: it still ends with `ready`, but prints no URL. If a command is refused with `ZE10019`, wait a minute before running it again, because the plugin reuses a refused permission for 60 seconds.
+
+Once the three applications exist in Zephyr Cloud, `pnpm build` deploys them in a single run.
+
 ### Deploying one application
 
 ```sh
@@ -199,6 +222,7 @@ The job must check out the repository with its `origin` and commit history. See 
 | --- | --- |
 | `Port 3001 (orders) is already in use` | Another process holds one of the ports 3000 to 3002. Stop it and run the command again. |
 | `Could not detect a git remote called 'origin'` | Zephyr needs the remote to name the application. Run `git remote add origin <url>`. |
+| `ZE10019: Could not create a Build ID` | Zephyr did not grant write access to that application. On a new organization, deploy the applications one at a time: see [First deployment](#first-deployment). Otherwise, check in the Zephyr dashboard that your account belongs to the organization named in the error. |
 | `Failed to resolve remote dependency` in the shell build | The remotes are not deployed yet for this branch and user. Run `pnpm build`, which deploys them first. |
 | The deployed shell requests `localhost:3001` | Zephyr did not replace the remote addresses. Check that the keys of `zephyr:dependencies` match the remote names in `apps/shell/rsbuild.config.ts`, then run `pnpm build:shell`. |
 | The build deploys to the wrong Zephyr account | Delete `~/.zephyr` and build again to sign in. |
